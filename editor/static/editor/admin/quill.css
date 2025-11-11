@@ -1,0 +1,4 @@
+/* App-scoped admin styles for django-quill-editor */
+.django-quill-widget .ql-container .ql-editor {
+  min-height: 500px !important; /* adjust as needed */
+}
