@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 from pathlib import Path
 import os
+from django.utils.translation import gettext_lazy as _
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -33,13 +34,14 @@ HOST_URL = os.getenv("HOST_URL", "http://localhost:8000")
 # Application definition
 
 INSTALLED_APPS = [
-    # 'modeltranslation',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    # 'modeltranslation',
+    'parler',
     "django_quill",
     "editor",
     'ckeditor',
@@ -128,7 +130,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'en'
 
 TIME_ZONE = 'UTC'
 
@@ -150,7 +152,6 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-_ = gettext = lambda s: s
 
 LANGUAGES = (
     ('en', _("English")),
@@ -158,6 +159,19 @@ LANGUAGES = (
     ('fr', _("French")),
 )
 
-MODELTRANSLATION_DEFAULT_LANGUAGE = 'en'
-MODELTRANSLATION_LANGUAGES = ('en', 'es', 'fr')
-MODELTRANSLATION_FALLBACK_LANGUAGES = ('en',)
+# MODELTRANSLATION_DEFAULT_LANGUAGE = 'en'
+# MODELTRANSLATION_LANGUAGES = ('en', 'es', 'fr')
+# MODELTRANSLATION_FALLBACK_LANGUAGES = ('en',)
+
+PARLER_DEFAULT_LANGUAGE_CODE = "en"
+PARLER_LANGUAGES = {
+    None: (
+        {'code': 'en', 'name': 'English', 'fallbacks': ['en']},
+        {'code': 'es', 'name': 'Spanish', 'fallbacks': ['en']},
+        {'code': 'fr', 'name': 'French', 'fallbacks': ['en']},
+    ),
+    "default": {
+        "fallbacks": ["en"],
+        "hide_untranslated": False,
+    }
+}

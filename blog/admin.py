@@ -1,4 +1,6 @@
 from django.contrib import admin
+from parler.admin import TranslatableAdmin
+from parler.forms import TranslatableModelForm
 from polymorphic.admin import (
     PolymorphicParentModelAdmin,
     PolymorphicChildModelAdmin,
@@ -11,7 +13,8 @@ from .models import BaseBlog, Article, BlogCategory
 
 # Register your models here.
 
-class BaseBlogAdmin(PolymorphicParentModelAdmin):
+class BaseBlogAdmin(TranslatableAdmin, PolymorphicParentModelAdmin):
+    base_form = TranslatableModelForm
     base_model = BaseBlog
     list_filter = (
         PolymorphicChildModelFilter,
@@ -19,17 +22,6 @@ class BaseBlogAdmin(PolymorphicParentModelAdmin):
     child_models = (
         Article,
     )
-    search_fields = (
-        "title",
-    )
-    list_display = [
-        "title",
-        "published_date",
-        "is_featured",
-        "featured_hemisphere",
-        "only_on_hemisphere",
-        "is_draft",
-    ]
 
     @admin.display(description="Category")
     def blog_category(self, obj):
@@ -44,7 +36,8 @@ class BaseBlogAdmin(PolymorphicParentModelAdmin):
         return None
 
 
-class BaseBlogChildAdmin(PolymorphicChildModelAdmin):
+class BaseBlogChildAdmin(TranslatableAdmin, PolymorphicChildModelAdmin):
+    base_form = TranslatableModelForm
     base_model = BaseBlog
 
     base_fieldsets = (
@@ -61,10 +54,6 @@ class BaseBlogChildAdmin(PolymorphicChildModelAdmin):
         ),
     )
 
-    search_fields = ["title", "category__title"]
-    list_display = ("title", "blog_url", "is_featured", "is_draft")
-    actions = ["set_as_featured", "remove_from_featured"]
-
     def get_form(self, request, obj=None, **kwargs):
         form = super().get_form(request, obj, **kwargs)
         return form
@@ -79,10 +68,14 @@ class BaseBlogChildAdmin(PolymorphicChildModelAdmin):
 
 
 class ArticleAdmin(BaseBlogChildAdmin):
+    base_form = TranslatableModelForm
     inlines = []
 
+
+class TranslatableBlogCategoryAdmin(TranslatableAdmin):
+    pass
 
 
 admin.site.register(BaseBlog, BaseBlogAdmin)
 admin.site.register(Article, ArticleAdmin)
-admin.site.register(BlogCategory)
+admin.site.register(BlogCategory, TranslatableBlogCategoryAdmin)
