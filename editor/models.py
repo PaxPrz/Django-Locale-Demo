@@ -6,7 +6,8 @@ from django_quill.fields import QuillField
 class Students(models.Model):
     name = models.CharField(max_length=100)
     age = models.IntegerField()
-    details = QuillField(null=True, blank=True)
+    # details = QuillField(null=True, blank=True)
+    details = models.TextField(null=True, blank=True)
 
     def __str__(self):
         return f"Student: {self.name}"

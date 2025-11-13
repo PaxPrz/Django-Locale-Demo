@@ -9,7 +9,7 @@ class BaseBlogTR(TranslationOptions):
 
 @register(Article)
 class ArticleTR(TranslationOptions):
-    ...
+    fields = ('read_time', 'conclusion')
 
 
 @register(BlogCategory)

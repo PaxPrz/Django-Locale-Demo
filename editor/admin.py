@@ -6,10 +6,10 @@ from .models import Students
 
 # Register your models here.
 @admin.register(Students)
-class StudentsAdmin(TabbedTranslationAdmin):
+class StudentsAdmin(TabbedTranslationAdmin, admin.ModelAdmin):
     list_display = ('name', 'age', 'details')
 
-    class Media:
-        css = {
-            'all': ('editor/admin/quill.css',)
-        }
+    # class Media:
+    #     css = {
+    #         'all': ('editor/admin/quill.css',)
+    #     }

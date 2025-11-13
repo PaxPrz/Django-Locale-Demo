@@ -1,4 +1,5 @@
 from django.contrib import admin
+from modeltranslation.admin import TabbedTranslationAdmin
 from polymorphic.admin import (
     PolymorphicParentModelAdmin,
     PolymorphicChildModelAdmin,
@@ -44,7 +45,7 @@ class BaseBlogAdmin(PolymorphicParentModelAdmin):
         return None
 
 
-class BaseBlogChildAdmin(PolymorphicChildModelAdmin):
+class BaseBlogChildAdmin(TabbedTranslationAdmin, PolymorphicChildModelAdmin):
     base_model = BaseBlog
 
     base_fieldsets = (
@@ -85,4 +86,4 @@ class ArticleAdmin(BaseBlogChildAdmin):
 
 admin.site.register(BaseBlog, BaseBlogAdmin)
 admin.site.register(Article, ArticleAdmin)
-admin.site.register(BlogCategory)
+admin.site.register(BlogCategory, TabbedTranslationAdmin)
