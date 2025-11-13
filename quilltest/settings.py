@@ -33,7 +33,6 @@ HOST_URL = os.getenv("HOST_URL", "http://localhost:8000")
 # Application definition
 
 INSTALLED_APPS = [
-    # 'modeltranslation',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -41,10 +40,10 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     "django_quill",
-    "editor",
     'ckeditor',
     'ckeditor_uploader',
     'polymorphic',
+    "editor",
     'blog',
 ]
 
