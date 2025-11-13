@@ -5,6 +5,7 @@ import django.db.models.deletion
 import django.db.models.manager
 import django.utils.timezone
 from django.db import migrations, models
+import parler.models
 
 
 class Migration(migrations.Migration):
@@ -45,6 +46,7 @@ class Migration(migrations.Migration):
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('title', models.CharField(max_length=2048)),
             ],
+            bases=(parler.models.TranslatableModelMixin, models.Model),
         ),
         migrations.CreateModel(
             name='Article',
@@ -59,6 +61,6 @@ class Migration(migrations.Migration):
                 'abstract': False,
                 'base_manager_name': 'objects',
             },
-            bases=('blog.baseblog',),
+            bases=('blog.baseblog', parler.models.TranslatableModelMixin),
         ),
     ]

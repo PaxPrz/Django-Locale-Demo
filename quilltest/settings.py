@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'parler',
     "django_quill",
     'ckeditor',
     'ckeditor_uploader',
@@ -127,7 +128,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'en'
 
 TIME_ZONE = 'UTC'
 
@@ -160,3 +161,16 @@ LANGUAGES = (
 MODELTRANSLATION_DEFAULT_LANGUAGE = 'en'
 MODELTRANSLATION_LANGUAGES = ('en', 'es', 'fr')
 MODELTRANSLATION_FALLBACK_LANGUAGES = ('en',)
+
+PARLER_DEFAULT_LANGUAGE_CODE = "en"
+PARLER_LANGUAGES = {
+    None: (
+        {'code': 'en', 'name': 'English', 'fallbacks': ['en']},
+        {'code': 'es', 'name': 'Spanish', 'fallbacks': ['en']},
+        {'code': 'fr', 'name': 'French', 'fallbacks': ['en']},
+    ),
+    "default": {
+        "fallbacks": ["en"],
+        "hide_untranslated": False,
+    }
+}

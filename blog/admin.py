@@ -8,6 +8,7 @@ from django.conf import settings
 from django.urls import reverse
 from django.utils.html import format_html
 from .models import BaseBlog, Article, BlogCategory
+from parler.admin import TranslatableAdmin
 
 # Register your models here.
 
@@ -20,10 +21,10 @@ class BaseBlogAdmin(PolymorphicParentModelAdmin):
         Article,
     )
     search_fields = (
-        "title",
+        "en_title",
     )
     list_display = [
-        "title",
+        "en_title",
         "published_date",
         "is_featured",
         "featured_hemisphere",
@@ -44,7 +45,7 @@ class BaseBlogAdmin(PolymorphicParentModelAdmin):
         return None
 
 
-class BaseBlogChildAdmin(PolymorphicChildModelAdmin):
+class BaseBlogChildAdmin(TranslatableAdmin, PolymorphicChildModelAdmin):
     base_model = BaseBlog
 
     base_fieldsets = (
@@ -52,18 +53,17 @@ class BaseBlogChildAdmin(PolymorphicChildModelAdmin):
             "Base fields",
             {
                 "fields": (
-                    "title",
-                    "content",
-                    "summary",
+                    "en_title",
+                    "en_content",
+                    "en_summary",
                     "is_draft",
                 ),
             },  # define all the field of base class
         ),
     )
 
-    search_fields = ["title", "category__title"]
-    list_display = ("title", "blog_url", "is_featured", "is_draft")
-    actions = ["set_as_featured", "remove_from_featured"]
+    search_fields = ["en_title", "category__en_title"]
+    list_display = ("en_title", "blog_url", "is_featured", "is_draft")
 
     def get_form(self, request, obj=None, **kwargs):
         form = super().get_form(request, obj, **kwargs)

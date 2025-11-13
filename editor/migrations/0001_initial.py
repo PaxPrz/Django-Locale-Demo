@@ -2,6 +2,7 @@
 
 from django.db import migrations, models
 import django_quill.fields
+import parler.models
 
 
 class Migration(migrations.Migration):
@@ -20,5 +21,6 @@ class Migration(migrations.Migration):
                 ('age', models.IntegerField()),
                 ('details', django_quill.fields.QuillField(blank=True, null=True)),
             ],
+            bases=(parler.models.TranslatableModelMixin, models.Model),
         ),
     ]
